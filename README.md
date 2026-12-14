@@ -68,7 +68,7 @@ Windows 将 `python3` 改为 `py -3`。构建／开发环境需要 Python 3.11�
 | 入口 | 平台与用途 | 产物 |
 | --- | --- | --- |
 | `./【MacOS】📦生成dmg.command` | macOS 本机构建，双击后回车确认 | `./dist/YYYY.MM.DD HH-mm-ss/JobsRussianTrainer.app` 和 `.dmg` |
-| `./【Windows】📦生成exe.bat` | Windows 本机构建，确认后检查 Python | `./dist/YYYY.MM.DD HH-mm-ss/JobsRussianTrainer.exe` |
+| `./【Windows】📦生成exe.bat` | Windows 本机构建，空行回车确认后检查 Python | `./dist/YYYY.MM.DD HH-mm-ss/JobsRussianTrainer.exe` |
 
 使用 [**PyInstaller**](https://pyinstaller.org/) 包含 Python 运行时和 Qt 依赖。macOS 和 Windows 必须分别在对应系统上构建；Apple Silicon 与 Intel 默认跟随构建机架构。构建前清理旧 dist，时间戳目录仅保存本次产物。外层脚本只检查环境和调用内层构建器。
 

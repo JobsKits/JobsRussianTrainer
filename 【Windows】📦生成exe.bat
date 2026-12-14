@@ -1,14 +1,14 @@
 @echo off
 rem Jobs Russian Trainer: build a standalone EXE in project dist.
 rem Missing dependencies are installed into the project .venv only.
-setlocal
+setlocal DisableDelayedExpansion
 echo Jobs Russian Trainer - Windows EXE builder
 echo Creates project .venv / build / dist. Installs missing dependencies online.
 echo Log: %%TEMP%%\JobsRussianTrainer-build.log
-echo Press Ctrl+C to cancel, or any key to continue.
 echo Output: dist\YYYY.MM.DD HH-mm-ss\ using local build time, shared by all artifacts.
 echo Build clears old dist. On success, reveal output and launch the packaged app.
-pause >nul
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "if ([Console]::IsInputRedirected) { exit 1 }; [Console]::Write('Press Enter to continue, or Ctrl+C to cancel. '); $answer = [Console]::ReadLine(); if ($null -eq $answer -or $answer.Length -ne 0) { exit 1 }; exit 0"
+if errorlevel 1 exit /b 1
 where py >nul 2>nul
 if errorlevel 1 goto use_python
 py -3 -c "import sys, venv; assert sys.version_info.major == 3 and 11 <= sys.version_info.minor < 15" >nul 2>nul
