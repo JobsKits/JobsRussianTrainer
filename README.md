@@ -1,5 +1,7 @@
 # Jobs 多语种拼读表
 
+![Language Python](https://img.shields.io/badge/language-Python-0f766e) ![Topic Pronunciation](https://img.shields.io/badge/topic-Pronunciation-0369a1)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
