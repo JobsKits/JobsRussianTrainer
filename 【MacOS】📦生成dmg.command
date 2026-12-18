@@ -330,7 +330,7 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 # 展示固定说明并确认运行。
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 只负责显示，不读取答案或改变业务模式。
 jobs_prompt_color_ready() {
@@ -443,7 +443,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -453,9 +453,13 @@ show_script_intro_and_wait() {
     print '影响：工程 .venv / build / dist；缺依赖时联网安装，不升级健康环境。' | jobs_intro_style body
     print '日志：系统临时目录 JobsRussianTrainer-build.log；Ctrl+C 可取消。' | jobs_intro_style body
     [[ -t 0 ]] || { print '请在终端中运行。'; exit 1; }
-    print '构建产物按本机年月日时分秒保存到 dist/YYYY.MM.DD HH-mm-ss/（例如 2020.06.04 12-23-21），同次构建共用一个时间目录。' | jobs_intro_style body
     print '打包前清理旧 dist；成功后在第一层更新产物快捷方式、打开目录并启动本机软件。' | jobs_intro_style body
-    read -r "?$(jobs_prompt_render '按回车继续：')" _
+    local intro_input
+    while true; do
+      jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+      IFS= read -r intro_input || exit 130
+      [[ -z "$intro_input" ]] && break
+    done
 }
 # 初始化路径及失败时保留终端。
 initialize() {

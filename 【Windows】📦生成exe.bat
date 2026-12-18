@@ -2,12 +2,7 @@
 rem Jobs Russian Trainer: build a standalone EXE in project dist.
 rem Missing dependencies are installed into the project .venv only.
 setlocal DisableDelayedExpansion
-echo Jobs Russian Trainer - Windows EXE builder
-echo Creates project .venv / build / dist. Installs missing dependencies online.
-echo Log: %%TEMP%%\JobsRussianTrainer-build.log
-echo Output: dist\YYYY.MM.DD HH-mm-ss\ using local build time, shared by all artifacts.
-echo Build clears old dist. On success, reveal output and launch the packaged app.
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "if ([Console]::IsInputRedirected) { exit 1 }; [Console]::Write('Press Enter to continue, or Ctrl+C to cancel. '); $answer = [Console]::ReadLine(); if ($null -eq $answer -or $answer.Length -ne 0) { exit 1 }; exit 0"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "$s=@{}; if (-not [Console]::IsOutputRedirected -and -not (Test-Path Env:NO_COLOR) -and $env:TERM -ne 'dumb' -and $env:PLAIN_OUTPUT -ne '1') { $s.ForegroundColor='Green' }; Write-Host @s 'Jobs Russian Trainer · Windows 打包。仅在项目内准备 Python 依赖。打包会清理旧 dist，完成后打开产物目录并启动应用。日志在 %%TEMP%%\JobsRussianTrainer-build.log。'; if ([Console]::IsInputRedirected) { exit 1 }; do { [Console]::Write('按回车继续，Ctrl+C 取消。'); $answer=[Console]::ReadLine(); if ($null -eq $answer) { exit 1 } } until ($answer.Length -eq 0); exit 0"
 if errorlevel 1 exit /b 1
 where py >nul 2>nul
 if errorlevel 1 goto use_python
