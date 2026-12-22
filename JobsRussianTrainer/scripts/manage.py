@@ -77,6 +77,10 @@ jobs_terminal_style_run() {
          LC_ALL=C awk 'NF == 2 && $1 == $2 && $1 > 0 { foreground = 1 } END { exit !foreground }'; then
         jobs_terminal_style_plain "$@"
     fi
+    # Terminal.app 保留原配色，避免 OSC 探测影响按键和 ANSI 文本样式。
+    if [ "${TERM_PROGRAM:-}" = Apple_Terminal ]; then
+        exec "$@"
+    fi
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -682,8 +686,8 @@ LOG = Path(tempfile.gettempdir()) / "JobsRussianTrainer-build.log"
 
 
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
-# 只格式化输入提示，读取和取消仍由原 input 处理。
-def jobs_prompt_render(message: str) -> str:
+# 只格式化终端文字，读取和取消仍由原 input 处理。
+def jobs_prompt_render(message: str, *, color: str = "1;31") -> str:
     import os
     import re
     import sys
@@ -711,7 +715,7 @@ def jobs_prompt_render(message: str) -> str:
             return plain
     elif not environment.get("TERM"):
         return plain
-    return f"\x1b[1;31m{plain}\x1b[0m" if plain else plain
+    return f"\x1b[{color}m{plain}\x1b[0m" if plain else plain
 # JOBS_INPUT_CHOICE_STYLE_END
 
 def run(command, **kwargs):
@@ -869,7 +873,7 @@ def main():
     parser.add_argument("--yes", action="store_true", help="外层入口已展示自述并得到确认")
     args = parser.parse_args()
     if not args.yes:
-        print(f"将准备工程 .venv，缺依赖时联网安装，然后{args.action}。日志：{LOG}。Ctrl+C 取消。")
+        print(jobs_prompt_render(f"将准备工程 .venv，缺依赖时联网安装，然后{args.action}。日志：{LOG}。Ctrl+C 取消。", color="1;32"))
         input(jobs_prompt_render("按回车继续："))
     if sys.platform not in ("darwin", "win32"):
         parser.error("此工程支持在 macOS 或 Windows 本机运行和构建。")

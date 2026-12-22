@@ -28,6 +28,8 @@ https://github.com/user-attachments/assets/1ed73e9d-b8b2-499f-978c-f9d476dc0b0d
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：64（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 使用 [**Python**](https://www.python.org/) 和 [**PySide6**](https://doc.qt.io/qtforpython-6/) 编写的离线桌面拼读工具，支持俄语、阿拉伯语、法语、西班牙语、朝鲜语和德语。课程数据、注音矩阵和系统语音会随顶部语种选择切换。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、使用方法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
